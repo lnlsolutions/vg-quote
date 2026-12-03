@@ -42,6 +42,10 @@ ul.proof b{color:#fff}
 label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:5px;letter-spacing:.02em}
 input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font-size:15px;color:var(--ink);background:#fff;font-family:inherit}
 input:focus,select:focus{outline:none;border-color:var(--blue2);box-shadow:0 0 0 3px rgba(58,132,246,.16)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:#5D6B80;margin:2px 0 12px;line-height:1.45}
+.consent input{margin-top:2px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
 .chip{border:1px solid var(--line);background:#fff;color:var(--navy);font-size:12.5px;font-weight:600;padding:8px 11px;border-radius:999px;cursor:pointer;font-family:inherit}
 .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -76,9 +80,30 @@ footer .cols{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;
 footer a{color:#D6E2F5}
 footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
 @media(max-width:900px){.hero .grid,.two-col{grid-template-columns:1fr;gap:26px}h1{font-size:31px}.steps{grid-template-columns:1fr}.bar .tag{display:none}.hero{padding:30px 0 38px}}
+
+.topnav{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:14px;padding:10px 18px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #E7E3DA}
+.topnav .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px;color:#16233A;text-decoration:none;letter-spacing:-.01em}
+.topnav .brand img{height:26px;width:auto}
+.topnav .nv{font-size:13px;font-weight:700;color:#4A5A72;text-decoration:none}
+.topnav .nv:hover{color:#16233A}
+.topnav .call{margin-left:2px;background:#16233A;color:#fff;padding:8px 13px;border-radius:99px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0}
+.shots figure{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(20,35,58,.12);background:#fff}
+.shots img{display:block;width:100%;height:210px;object-fit:cover}
+.shots figcaption{padding:9px 12px;font-size:12px;color:#5D6B80;font-weight:600}
+@media(max-width:700px){.topnav .nv:not(.call){display:none}.shots{grid-template-columns:1fr}.shots img{height:190px}}
 </style>
 </head>
 <body>
+<div class="topnav">
+  <a class="brand" href="https://theverifiedguys.com/"><img src="assets/logo.png" alt="The Verified Guys"><span>The Verified Guys</span></a>
+  <div class="spacer"></div>
+  <a class="nv" href="https://theverifiedguys.com/">Main site</a>
+  <a class="nv" href="https://theverifiedguys.com/services">Services</a>
+  <a class="nv" href="https://theverifiedguys.com/contact">Contact</a>
+  <a class="nv call" href="tel:+16025550142">Call us</a>
+</div>
+
 
 <header>
   <div class="wrap bar">
@@ -122,6 +147,24 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
           <div class="field"><label for="fZip">ZIP code</label><input id="fZip" name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="85032" required></div>
         </div>
         <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@email.com"></div>
+        <div class="row">
+          <div class="field"><label for="fWhen">When works for you?</label>
+            <select id="fWhen" name="when">
+              <option>As soon as possible</option>
+              <option>Weekday mornings</option>
+              <option>Weekday afternoons</option>
+              <option>Weekday evenings</option>
+              <option>Weekends</option>
+              <option>Just send me a quote first</option>
+            </select></div>
+          <div class="field"><label for="fReach">Best way to reach you</label>
+            <select id="fReach" name="reach">
+              <option>Text me</option>
+              <option>Call me</option>
+              <option>Email me</option>
+            </select></div>
+        </div>
+        <label class="consent"><input type="checkbox" id="fOk" checked> You can contact me about this estimate by text, call or email. Message rates may apply, reply STOP to opt out.</label>
         <button class="go" type="submit">Get my free estimate →</button>
         <p class="note">Your information stays with us. No sharing, no resale, no spam.</p>
       </form>
@@ -233,7 +276,11 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
     var phone=document.getElementById('fPhone').value.trim();
     var zip=document.getElementById('fZip').value.trim();
     var email=document.getElementById('fEmail').value.trim();
+    var when=(document.getElementById('fWhen')||{}).value||'As soon as possible';
+    var reach=(document.getElementById('fReach')||{}).value||'Call me';
+    var okEl=document.getElementById('fOk');
     if(!name||!phone||!zip){ showErr('Add your name, phone and ZIP so we can reach you.'); return; }
+    if(okEl&&!okEl.checked){ showErr('Check the box so we are allowed to contact you about this estimate.'); return; }
     if(phone.replace(/\D/g,'').length<10){ showErr('That phone number looks short. Check it and try again.'); return; }
 
     var btn=form.querySelector('button.go');
@@ -245,11 +292,12 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
       service:/solar|battery/i.test(need)?'Solar':/electrical/i.test(need)?'Electrical':'Roofing',
       source:at.source, medium:at.medium, channel:at.channel, campaign:at.campaign, landing:at.landing,
       status:'New', stage:'New', score:75,
-      autoText:'Hi '+first+', this is The Verified Guys. We got your '+need.toLowerCase()+' request for '+zip+'. A specialist will call you shortly to schedule your free inspection. Reply STOP to opt out.',
+      autoText:'Hi '+first+', this is The Verified Guys. We got your '+need.toLowerCase()+' request for '+zip+'. You said '+when.toLowerCase()+' works, so a specialist will '+(reach==='Text me'?'text':'call')+' you then to schedule your free inspection. Reply STOP to opt out.',
       createdAt:new Date().toISOString()
     };
     lead.autoTextAt=lead.createdAt;
-    lead.task='Call '+name+' — new website request ('+at.medium+')';
+    lead.task='Call '+name+' — new website request ('+at.medium+') · prefers '+reach.toLowerCase()+' · available '+when.toLowerCase();
+    lead.when=when; lead.reach=reach;
 
     /* record the click detail too, without changing the lead shape the dashboard expects */
     lead.campaign=lead.campaign||('Website · '+at.medium);
@@ -257,7 +305,7 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
     function finish(){
       form.style.display='none';
       document.getElementById('done').style.display='block';
-      document.getElementById('doneMsg').textContent='Thanks '+first+'. A Verified Guys specialist is calling you shortly at '+phone+' to schedule your free inspection.';
+      document.getElementById('doneMsg').textContent='Thanks '+first+'. A Verified Guys specialist will '+(reach==='Text me'?'text':'call')+' you at '+phone+', '+when.toLowerCase()+', to set up your free inspection.';
       if(window.fbq){ try{ fbq('track','Lead'); }catch(e){} }
       window.scrollTo({top:0,behavior:'smooth'});
     }
@@ -279,4 +327,8 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
 
 <!-- Meta Pixel: paste the pixel snippet from Events Manager here, then remove this comment. -->
 </body>
-</html>
+</html>  <div class="shots">
+    <figure><img src="assets/roof-solar-reset.jpg" alt="Roof replacement with solar panels detached and reinstalled"><figcaption>Solar detached, roof replaced, panels reinstalled. One crew.</figcaption></figure>
+    <figure><img src="assets/solar-install.jpg" alt="New solar array installed on a Phoenix home"><figcaption>New array, sized to the last twelve months of usage.</figcaption></figure>
+  </div>
+
