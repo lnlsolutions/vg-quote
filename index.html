@@ -96,6 +96,11 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
 @media(max-width:700px){.topnav .nv:not(.call){display:none}.shots{grid-template-columns:1fr}.shots img{height:190px}}
 .brand{gap:10px;align-items:center}
 .brand span{display:inline-block !important;font-weight:800;font-size:14px;letter-spacing:.01em;color:#16233A !important}
+  .vidwrap{position:relative;margin:6px 0 18px;border-radius:16px;overflow:hidden;background:#0b0b0b;box-shadow:0 12px 30px rgba(0,0,0,.16)}
+  .vidwrap video{display:block;width:100%;max-height:520px;object-fit:cover}
+  .vidbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;border-radius:999px;padding:14px 22px;font:inherit;font-weight:800;font-size:15px;color:#0b0b0b;background:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .vidbtn.playing{display:none}
+  .vidcap{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;font-size:12.5px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72))}
 </style>
 </head>
 <body>
@@ -204,6 +209,14 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
     <figure class="wide"><img src="assets/crew-truck.jpg" alt="The Verified Guys truck and trailer on a Phoenix street"><figcaption>Licensed, insured and local. ROC 334107 and ROC 334108.</figcaption></figure>
     <figure><img src="assets/work-1.jpg" alt="The Verified Guys crew on a Phoenix roof job"><figcaption>On the roof, not behind a clipboard.</figcaption></figure>
     <figure><img src="assets/work-2.jpg" alt="Recent roofing and solar work by The Verified Guys"><figcaption>Veteran owned. Licensed in Arizona.</figcaption></figure>
+  </div>
+
+  <div class="vidwrap">
+    <video id="jobVideo" playsinline muted loop preload="metadata" poster="assets/job-video-poster.jpg" aria-label="The Verified Guys crew on a roof and solar job in Phoenix">
+      <source src="assets/job-video.mp4" type="video/mp4">
+    </video>
+    <button type="button" class="vidbtn" id="vidToggle">Play the job footage</button>
+    <div class="vidcap">Real crew, real roof, real solar. No stock footage.</div>
   </div>
 
   <p class="sec-p">No mystery steps and no surprise line items. Here is the whole job.</p>
@@ -346,5 +359,21 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
 </script>
 
 <!-- Meta Pixel: paste the pixel snippet from Events Manager here, then remove this comment. -->
+<script>
+/* Job footage: tap to play, muted autoplay once it is in view, never blocks the form. */
+(function(){
+  var v=document.getElementById('jobVideo'), b=document.getElementById('vidToggle');
+  if(!v||!b) return;
+  function play(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); b.classList.add('playing'); }
+  b.addEventListener('click', play);
+  v.addEventListener('play', function(){ b.classList.add('playing'); });
+  v.addEventListener('pause', function(){ b.classList.remove('playing'); });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting && v.paused) play(); });
+    },{threshold:0.4}).observe(v);
+  }
+})();
+</script>
 </body>
 </html>
