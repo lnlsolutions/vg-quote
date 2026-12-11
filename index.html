@@ -102,6 +102,25 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
   .vidbtn.playing{display:none}
   .vidcap{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;font-size:12.5px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72))}
 </style>
+<style>
+/* clean pass: video gallery, tighter form, crisp type */
+.vg-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 8px}
+@media(max-width:760px){.vg-gallery{grid-template-columns:1fr;gap:12px}}
+.vg-vid{position:relative;margin:0;border-radius:16px;overflow:hidden;background:#0b0b0b;aspect-ratio:4/5;box-shadow:0 10px 26px rgba(0,0,0,.14)}
+.vg-vid video{width:100%;height:100%;object-fit:cover;display:block}
+.vg-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:800;font-size:14px;color:#0b0b0b;background:rgba(255,255,255,.94);cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.3);letter-spacing:.01em}
+.vg-play.is-on{display:none}
+.vg-cap{font-size:12.5px;color:#5b6b64;margin:0 0 18px;text-align:center}
+#qForm .field{margin-bottom:11px}
+#qForm label{font-weight:700;font-size:12.5px;color:#1c2b25;margin-bottom:5px;display:block}
+#qForm input,#qForm select{width:100%;padding:13px 14px;border-radius:11px;font-size:16px;border:1px solid #d9e2de;background:#fff;color:#1c2b25}
+#qForm input:focus,#qForm select:focus{outline:0;border-color:#00A87E;box-shadow:0 0 0 3px rgba(0,168,126,.14)}
+.field-lbl{display:block;font-weight:700;font-size:12.5px;color:#1c2b25;margin:4px 0 5px}
+#qForm .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#qForm .chip{border:1px solid #d9e2de;background:#fff;border-radius:999px;padding:10px 14px;font-size:13.5px;font-weight:700;color:#1c2b25;cursor:pointer}
+#qForm .chip.on{background:#00A87E;border-color:#00A87E;color:#fff}
+#qForm .go{width:100%;padding:16px;border-radius:12px;font-size:16px;font-weight:800}
+</style>
 </head>
 <body>
 <div class="topnav">
@@ -155,29 +174,39 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
           <div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="(602) 000-0000" required></div>
           <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@email.com"></div>
         </div>
-        <div class="field"><label for="fStreet">Street address</label><input id="fStreet" name="street" autocomplete="street-address" placeholder="1234 E Example St" required></div>
+        <div class="field"><label for="fStreet">Property address</label><input id="fStreet" name="street" autocomplete="street-address" placeholder="1234 E Example St" required></div>
         <div class="two">
           <div class="field"><label for="fCity">City</label><input id="fCity" name="city" autocomplete="address-level2" placeholder="Phoenix" required></div>
-          <div class="field"><label for="fZip">ZIP code</label><input id="fZip" name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="85032" required></div>
+          <div class="field"><label for="fZip">ZIP</label><input id="fZip" name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="85032" required></div>
         </div>
-        <div class="row">
-          <div class="field"><label for="fWhen">When works for you?</label>
-            <select id="fWhen" name="when">
+        <div class="two">
+          <div class="field"><label for="fSoon">How soon are you looking?</label>
+            <select id="fSoon" name="soon">
               <option>As soon as possible</option>
-              <option>Weekday mornings</option>
-              <option>Weekday afternoons</option>
-              <option>Weekday evenings</option>
-              <option>Weekends</option>
-              <option>Just send me a quote first</option>
+              <option>Within 2 weeks</option>
+              <option>This month</option>
+              <option>Just pricing for now</option>
             </select></div>
-          <div class="field"><label for="fReach">Best way to reach you</label>
-            <select id="fReach" name="reach">
-              <option>Text me</option>
-              <option>Call me</option>
-              <option>Email me</option>
+          <div class="field"><label for="fWhen">Best time to reach you</label>
+            <select id="fWhen" name="when">
+              <option>Morning (8 to 11)</option>
+              <option>Midday (11 to 2)</option>
+              <option>Afternoon (2 to 5)</option>
+              <option>Evening (5 to 7)</option>
+              <option>Anytime</option>
             </select></div>
         </div>
-        <div class="field"><label for="fBook">Request a booking date (optional)</label><input id="fBook" name="book" type="date"></div>
+        <label class="field-lbl">Pick a day and time for your call</label>
+        <div class="two">
+          <div class="field"><input id="fBook" name="book" type="date" aria-label="Preferred call date"></div>
+          <div class="field"><select id="fBookTime" name="bookTime" aria-label="Preferred call time">
+            <option>8:00 AM</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option>
+            <option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option>
+            <option>4:00 PM</option><option>5:00 PM</option><option>6:00 PM</option>
+          </select></div>
+        </div>
+        <div class="field"><label for="fReach">How should we reach you?</label>
+          <select id="fReach" name="reach"><option>Text me</option><option>Call me</option><option>Email me</option></select></div>
         <label class="consent"><input type="checkbox" id="fOk" checked> You can contact me about this estimate by text, call or email. Message rates may apply, reply STOP to opt out.</label>
         <button class="go" type="submit">Request my free inspection →</button>
         <p class="note">Your information stays with us. No sharing, no resale, no spam.</p>
@@ -211,13 +240,21 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
     <figure><img src="assets/work-2.jpg" alt="Recent roofing and solar work by The Verified Guys"><figcaption>Veteran owned. Licensed in Arizona.</figcaption></figure>
   </div>
 
-  <div class="vidwrap">
-    <video id="jobVideo" playsinline muted loop preload="metadata" poster="assets/job-video-poster.jpg" aria-label="The Verified Guys crew on a roof and solar job in Phoenix">
-      <source src="assets/job-video.mp4" type="video/mp4">
-    </video>
-    <button type="button" class="vidbtn" id="vidToggle">Play the job footage</button>
-    <div class="vidcap">Real crew, real roof, real solar. No stock footage.</div>
+  <div class="vg-gallery">
+    <figure class="vg-vid">
+      <video class="jobv" playsinline muted loop preload="none" poster="assets/job-1-poster.jpg" aria-label="Verified Guys crew removing solar panels to replace a roof"><source src="assets/job-1.mp4" type="video/mp4"></video>
+      <button type="button" class="vg-play" aria-label="Play clip one">Play</button>
+    </figure>
+    <figure class="vg-vid">
+      <video class="jobv" playsinline muted loop preload="none" poster="assets/job-2-poster.jpg" aria-label="Verified Guys crew installing a new roof"><source src="assets/job-2.mp4" type="video/mp4"></video>
+      <button type="button" class="vg-play" aria-label="Play clip two">Play</button>
+    </figure>
+    <figure class="vg-vid">
+      <video class="jobv" playsinline muted loop preload="none" poster="assets/job-3-poster.jpg" aria-label="Verified Guys crew resetting solar panels after a roof replacement"><source src="assets/job-3.mp4" type="video/mp4"></video>
+      <button type="button" class="vg-play" aria-label="Play clip three">Play</button>
+    </figure>
   </div>
+  <p class="vg-cap">Real crews, real roofs, real solar. Filmed on Phoenix jobs.</p>
 
   <p class="sec-p">No mystery steps and no surprise line items. Here is the whole job.</p>
     <div class="steps">
@@ -308,7 +345,9 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
     var book=(document.getElementById('fBook')||{}).value||'';
     street=street.trim(); city=city.trim();
     var email=document.getElementById('fEmail').value.trim();
-    var when=(document.getElementById('fWhen')||{}).value||'As soon as possible';
+    var when=(document.getElementById('fWhen')||{}).value||'Anytime';
+    var soon=(document.getElementById('fSoon')||{}).value||'As soon as possible';
+    var bookTime=(document.getElementById('fBookTime')||{}).value||'';
     var reach=(document.getElementById('fReach')||{}).value||'Call me';
     var okEl=document.getElementById('fOk');
     if(!name||!phone||!zip||!street||!city){ showErr('Add your name, phone, street address, city and ZIP so we can send the right crew.'); return; }
@@ -321,7 +360,7 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
     var first=name.split(' ')[0]||'there';
     var lead={
       name:name, phone:phone, email:email, zip:zip, need:need,
-      street:street, city:city, address:(street+', '+city+', AZ '+zip), book:book, booking:book||'Not specified',
+      street:street, city:city, address:(street+', '+city+', AZ '+zip), book:book, bookTime:bookTime, booking:(book?book+(bookTime?' at '+bookTime:''):'Not specified'), soon:soon, when:when,
       service:/solar|battery/i.test(need)?'Solar':/electrical/i.test(need)?'Electrical':'Roofing',
       source:at.source, medium:at.medium, channel:at.channel, campaign:at.campaign, landing:at.landing,
       status:'New', stage:'New', score:75,
@@ -329,7 +368,7 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
       createdAt:new Date().toISOString()
     };
     lead.autoTextAt=lead.createdAt;
-    lead.task='Call '+name+' — '+need+' at '+street+', '+city+' ('+at.medium+') · prefers '+reach.toLowerCase()+' · available '+when.toLowerCase()+(book?' · booking requested '+book:'');
+    lead.task='Call '+name+' — '+need+' at '+street+', '+city+' ('+at.medium+') · prefers '+reach.toLowerCase()+' · available '+when.toLowerCase()+(book?' · call booked '+book+(bookTime?' '+bookTime:''):'')+(soon?' · '+soon.toLowerCase():'');
     lead.when=when; lead.reach=reach;
 
     /* record the click detail too, without changing the lead shape the dashboard expects */
@@ -338,7 +377,7 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
     function finish(){
       form.style.display='none';
       document.getElementById('done').style.display='block';
-      document.getElementById('doneMsg').textContent='Thanks '+first+'. A Verified Guys specialist will '+(reach==='Text me'?'text':'call')+' you at '+phone+', '+when.toLowerCase()+', to set up your free inspection.';
+      document.getElementById('doneMsg').textContent='Thanks '+first+'. A Verified Guys specialist will '+(reach==='Text me'?'text':'call')+' you at '+phone+(book?', '+book+(bookTime?' at '+bookTime:''):'')+'. We will confirm your free inspection and get your '+(need.toLowerCase())+' handled.';
       if(window.fbq){ try{ fbq('track','Lead'); }catch(e){} }
       window.scrollTo({top:0,behavior:'smooth'});
     }
@@ -360,19 +399,20 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
 
 <!-- Meta Pixel: paste the pixel snippet from Events Manager here, then remove this comment. -->
 <script>
-/* Job footage: tap to play, muted autoplay once it is in view, never blocks the form. */
+/* Job footage gallery: tap to play, one at a time, never blocks the form. */
 (function(){
-  var v=document.getElementById('jobVideo'), b=document.getElementById('vidToggle');
-  if(!v||!b) return;
-  function play(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); b.classList.add('playing'); }
-  b.addEventListener('click', play);
-  v.addEventListener('play', function(){ b.classList.add('playing'); });
-  v.addEventListener('pause', function(){ b.classList.remove('playing'); });
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting && v.paused) play(); });
-    },{threshold:0.4}).observe(v);
-  }
+  var vids=[].slice.call(document.querySelectorAll('.jobv'));
+  vids.forEach(function(v){
+    var btn=v.parentNode.querySelector('.vg-play');
+    function play(){
+      vids.forEach(function(o){ if(o!==v){ try{o.pause();}catch(e){} var b=o.parentNode.querySelector('.vg-play'); if(b) b.classList.remove('is-on'); } });
+      var p=v.play(); if(p&&p.catch) p.catch(function(){});
+      if(btn) btn.classList.add('is-on');
+    }
+    if(btn) btn.addEventListener('click', play);
+    v.addEventListener('click', function(){ if(v.paused) play(); else { v.pause(); if(btn) btn.classList.remove('is-on'); } });
+    v.addEventListener('pause', function(){ if(btn) btn.classList.remove('is-on'); });
+  });
 })();
 </script>
 </body>
