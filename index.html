@@ -148,9 +148,13 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
         <div class="field"><label for="fName">Name</label><input id="fName" name="name" autocomplete="name" placeholder="First and last" required></div>
         <div class="two">
           <div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="(602) 000-0000" required></div>
+          <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@email.com"></div>
+        </div>
+        <div class="field"><label for="fStreet">Street address</label><input id="fStreet" name="street" autocomplete="street-address" placeholder="1234 E Example St" required></div>
+        <div class="two">
+          <div class="field"><label for="fCity">City</label><input id="fCity" name="city" autocomplete="address-level2" placeholder="Phoenix" required></div>
           <div class="field"><label for="fZip">ZIP code</label><input id="fZip" name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="85032" required></div>
         </div>
-        <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@email.com"></div>
         <div class="row">
           <div class="field"><label for="fWhen">When works for you?</label>
             <select id="fWhen" name="when">
@@ -168,8 +172,9 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
               <option>Email me</option>
             </select></div>
         </div>
+        <div class="field"><label for="fBook">Request a booking date (optional)</label><input id="fBook" name="book" type="date"></div>
         <label class="consent"><input type="checkbox" id="fOk" checked> You can contact me about this estimate by text, call or email. Message rates may apply, reply STOP to opt out.</label>
-        <button class="go" type="submit">Get my free estimate →</button>
+        <button class="go" type="submit">Request my free inspection →</button>
         <p class="note">Your information stays with us. No sharing, no resale, no spam.</p>
       </form>
       <div class="done" id="done">
@@ -285,11 +290,15 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
     var name=document.getElementById('fName').value.trim();
     var phone=document.getElementById('fPhone').value.trim();
     var zip=document.getElementById('fZip').value.trim();
+    var street=(document.getElementById('fStreet')||{}).value||'';
+    var city=(document.getElementById('fCity')||{}).value||'';
+    var book=(document.getElementById('fBook')||{}).value||'';
+    street=street.trim(); city=city.trim();
     var email=document.getElementById('fEmail').value.trim();
     var when=(document.getElementById('fWhen')||{}).value||'As soon as possible';
     var reach=(document.getElementById('fReach')||{}).value||'Call me';
     var okEl=document.getElementById('fOk');
-    if(!name||!phone||!zip){ showErr('Add your name, phone and ZIP so we can reach you.'); return; }
+    if(!name||!phone||!zip||!street||!city){ showErr('Add your name, phone, street address, city and ZIP so we can send the right crew.'); return; }
     if(okEl&&!okEl.checked){ showErr('Check the box so we are allowed to contact you about this estimate.'); return; }
     if(phone.replace(/\D/g,'').length<10){ showErr('That phone number looks short. Check it and try again.'); return; }
 
@@ -299,14 +308,15 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
     var first=name.split(' ')[0]||'there';
     var lead={
       name:name, phone:phone, email:email, zip:zip, need:need,
+      street:street, city:city, address:(street+', '+city+', AZ '+zip), book:book, booking:book||'Not specified',
       service:/solar|battery/i.test(need)?'Solar':/electrical/i.test(need)?'Electrical':'Roofing',
       source:at.source, medium:at.medium, channel:at.channel, campaign:at.campaign, landing:at.landing,
       status:'New', stage:'New', score:75,
-      autoText:'Hi '+first+', this is The Verified Guys. We got your '+need.toLowerCase()+' request for '+zip+'. You said '+when.toLowerCase()+' works, so a specialist will '+(reach==='Text me'?'text':'call')+' you then to schedule your free inspection. Reply STOP to opt out.',
+      autoText:'Hi '+first+', this is The Verified Guys. We got your '+need.toLowerCase()+' request for '+street+'. You said '+when.toLowerCase()+' works, so a specialist will '+(reach==='Text me'?'text':'call')+' you then to schedule your free inspection. Reply STOP to opt out.',
       createdAt:new Date().toISOString()
     };
     lead.autoTextAt=lead.createdAt;
-    lead.task='Call '+name+' — new website request ('+at.medium+') · prefers '+reach.toLowerCase()+' · available '+when.toLowerCase();
+    lead.task='Call '+name+' — '+need+' at '+street+', '+city+' ('+at.medium+') · prefers '+reach.toLowerCase()+' · available '+when.toLowerCase()+(book?' · booking requested '+book:'');
     lead.when=when; lead.reach=reach;
 
     /* record the click detail too, without changing the lead shape the dashboard expects */
@@ -328,7 +338,7 @@ footer .fine{margin-top:16px;color:#7D90B0;font-size:11.5px;line-height:1.6}
       })
       .catch(function(){
         /* never lose the lead: fall back to the phone number */
-        btn.disabled=false; btn.textContent='Get my free estimate →';
+        btn.disabled=false; btn.textContent='Request my free inspection →';
         showErr('We could not send that just now. Call us at 602-481-8050 and we will take your details directly.');
       });
   });
